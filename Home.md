@@ -5,7 +5,7 @@
 |          {name}:user_id         |         {user_id}        |
 |   {session_id}:linked_user_id   |         {user_id}        |
 |      user_id:{user_id}:name     |          {name}          |
-| user_id:{user_id}:haiku_id_list |       [[haiku_id}]       |
+| user_id:{user_id}:haiku_id_list |      set({haiku_id})     |
 |   haiku_id:{haiku_id}:content   | {first} {second} {third} |
 
 これは全然WIP。ドシドシ追加する。
