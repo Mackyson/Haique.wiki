@@ -7,7 +7,7 @@
 |      user_id:{user_id}:name     |          {name}          |
 | user_id:{user_id}:haiku_id_list |      set({haiku_id})     |
 |   haiku_id:{haiku_id}:content   | {first} {second} {third} |
-|   haiku_id:{haiku_id}:author    |         {user_id}        |
+|  haiku_id:{haiku_id}:author_id  |         {user_id}        |
 
 これは全然WIP。ドシドシ追加する。
 
