@@ -16,10 +16,3 @@
 |       global:next_user_id       |         {user_id}        |   int64   |                                                                              |
 |       global:next_haiku_id      |        {haiku_id}        |   int64   |                                                                              |
 |     global:top_haiku_id_list    |     list({haiku_id})     | [integer] |                             最新の30件のみを保持                             |
-
-これは全然WIP。ドシドシ追加する。
-
-## haikuについて
-haikuはその5,7,5+作者名をfirst,second,third,author_nameとして保持するが、4つのKVペアを用意してアクセスを無意味に増やしまくるのはどう考えてもアホなので、空白区切りでまとめて保持する。そのため、5,7,5,作者名の部分は空白を含まないようにバリデーションする予定。  
-### 追記
-リストに対する操作Lpushは複数引数をとれる上に、rangeで一括取得もできる。つまりlistで持てば全然空白バリデーションとか不要！
