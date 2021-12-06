@@ -15,7 +15,7 @@
 |                                 |                          |           |                                                                              |
 |       global:next_user_id       |         {user_id}        |   int64   |                                                                              |
 |       global:next_haiku_id      |        {haiku_id}        |   int64   |                                                                              |
-|       global:top_haiku_ids      |     list({haiku_id})     | [integer] |                             最新の30件のみを保持                             |
+|     global:top_haiku_id_list    |     list({haiku_id})     | [integer] |                             最新の30件のみを保持                             |
 
 これは全然WIP。ドシドシ追加する。
 
