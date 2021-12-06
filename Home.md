@@ -1,13 +1,21 @@
 ## Redisで持つデータ
-|               key               |           value          |
-|:-------------------------------:|:------------------------:|
-|            {name}:pw            |        {password}        |
-|          {name}:user_id         |         {user_id}        |
-|   {session_id}:linked_user_id   |         {user_id}        |
-|      user_id:{user_id}:name     |          {name}          |
-| user_id:{user_id}:haiku_id_list |      set({haiku_id})     |
-|   haiku_id:{haiku_id}:content   | {first} {second} {third} |
-|  haiku_id:{haiku_id}:author_id  |         {user_id}        |
+|               key               |           value          |    type   |                                     備考                                     |
+|:-------------------------------:|:------------------------:|:---------:|:----------------------------------------------------------------------------:|
+|            {name}:pw            |        {password}        |   string  |                            nameは一意な必要がある                            |
+|          {name}:user_id         |         {user_id}        |   int64   |                                                                              |
+|   {session_id}:linked_user_id   |         {user_id}        |   int64   |                                                                              |
+|      user_id:{user_id}:name     |          {name}          |   string  | ユーザ情報は全部user_idで紐付ける （クソ長い名前でメモリ圧迫されるのを阻止） |
+|  user_id:{user_id}:subscription |      set[{user_id}]      |  [int64]  |                                                                              |
+| user_id:{user_id}:subscribed_by |      set[{user_id}]      |  [int64]  |                           被フォローのデータも持つ                           |
+| user_id:{user_id}:haiku_id_list |     list({haiku_id})     |  [int64]  |                 setではなくlistの方がページングがしやすいはず                |
+|   haiku_id:{haiku_id}:content   | {first} {second} {third} |   string  |                                  空白区切り                                  |
+|  haiku_id:{haiku_id}:author_id  |         {user_id}        |   int64   |                                                                              |
+|    haiku_id:{haiku_id}:likes    |             0            |  integer  |                当面は未実装（フロントエンド側の実装がダルい）                |
+|  haiku_id:{haiku_id}:created_at |       {created_at}       |   int64   |                                   unixtime                                   |
+|                                 |                          |           |                                                                              |
+|       global:next_user_id       |         {user_id}        |   int64   |                                                                              |
+|       global:next_haiku_id      |        {haiku_id}        |   int64   |                                                                              |
+|        global:top_haikus        |     list({haiku_id})     | [integer] |                             最新の30件のみを保持                             |
 
 これは全然WIP。ドシドシ追加する。
 
