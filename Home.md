@@ -8,7 +8,7 @@
 |  user_id:{user_id}:subscription |      set[{user_id}]      |  [int64]  |                                                                              |
 | user_id:{user_id}:subscribed_by |      set[{user_id}]      |  [int64]  |                           被フォローのデータも持つ                           |
 | user_id:{user_id}:author_haiku_id_list |     set({haiku_id})     |  [int64]  |                                 |
-| user_id:{user_id}:timeline_haiku_id_list |     set({haiku_id})     |  [int64]  |                                 |
+| user_id:{user_id}:timeline_haiku_id_list |     list({haiku_id})     |  [int64]  |                                 |
 |   haiku_id:{haiku_id}:content   |         list[{first},{second},{third},{author_name}]         |  [string] |  長さが常に4のlist                                                 |
 |  haiku_id:{haiku_id}:author_id  |         {user_id}        |   int64   |                                                                              |
 |    haiku_id:{haiku_id}:likes    |             0            |  integer  |                当面は未実装（フロントエンド側の実装がダルい）                |
