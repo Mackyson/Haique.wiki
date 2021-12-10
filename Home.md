@@ -7,7 +7,7 @@
 |      user_id:{user_id}:name     |          {name}          |   string  | ユーザ情報は全部user_idで紐付ける （クソ長い名前でメモリ圧迫されるのを阻止） |
 |  user_id:{user_id}:subscription |      set[{user_id}]      |  [int64]  |                                                                              |
 | user_id:{user_id}:subscribed_by |      set[{user_id}]      |  [int64]  |                           被フォローのデータも持つ                           |
-| user_id:{user_id}:author_haiku_id_list |     set({haiku_id})     |  [int64]  |                                 |
+| user_id:{user_id}:author_haiku_id_list |     list({haiku_id})     |  [int64]  |                                 |
 | user_id:{user_id}:timeline_haiku_id_list |     list({haiku_id})     |  [int64]  |                                 |
 |   haiku_id:{haiku_id}:content   |         list[{first},{second},{third},{author_name}]         |  [string] |  長さが常に4のlist                                                 |
 |  haiku_id:{haiku_id}:author_id  |         {user_id}        |   int64   |                                                                              |
